@@ -88,13 +88,14 @@ jobs:
             checkmate-api:ci
           trap 'docker logs checkmate-smoke || true; docker rm -f checkmate-smoke || true' EXIT
           for i in $(seq 1 15); do
-            if curl -fsS http://127.0.0.1:8000/ >/dev/null; then
-              echo "Container respondeu em / com sucesso"
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then
+              echo "Container respondeu em /health com sucesso"
               break
             fi
             sleep 2
           done
           curl -fsS http://127.0.0.1:8000/
+          curl -fsS http://127.0.0.1:8000/health
 
       - name: Escanear imagem Docker com Trivy
         uses: aquasecurity/trivy-action@v0.36.0
