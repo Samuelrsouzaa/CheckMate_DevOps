@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import Optional, List
+from typing import Literal, Optional, List
 from datetime import datetime
 from .tag import TagOut
 
@@ -7,7 +7,7 @@ class TaskBase(BaseModel):
     title: str
     description: Optional[str] = None
     dueDate: Optional[datetime] = None
-    priority: Optional[str] = "MED" # HIGH, MED, LOW
+    priority: Optional[Literal["HIGH", "MED", "LOW"]] = "MED" # HIGH, MED, LOW
 
 class TaskCreate(TaskBase):
     checklistId: int
